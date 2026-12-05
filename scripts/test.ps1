@@ -77,6 +77,16 @@ foreach ($file in $palettes) {
     }
     if ($p.family -in @('gruvbox','kanagawa')) {
         $section = $familyPage
+        $label = [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($p.variant.Replace('-', ' '))
+        $summary = [regex]::Match($familyPage, '(?m)^\| \[' + [regex]::Escape($label) + '\]\(' + [regex]::Escape($p.variant) + '/\) \|.*$')
+        Assert $summary.Success "Missing variant summary for $directory"
+        $cells = foreach ($role in @('primary','secondary','text','background')) {
+            $key = $p.roles[$role]
+            $hex = $p.colors[$key]
+            $id = $hex.Substring(1).ToLowerInvariant()
+            "![${hex}](../../assets/swatches/$id.svg) ``$hex`` ($key)"
+        }
+        Assert ($summary.Value -ceq "| [$label]($($p.variant)/) | $($cells -join ' | ') |") "Incorrect role summary for $directory"
     } else {
         $label = if ($p.family -eq 'nord') { 'Default (dark context)' } else {
             [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($p.variant.Replace('-', ' '))
@@ -84,6 +94,10 @@ foreach ($file in $palettes) {
         $match = [regex]::Match($familyPage, '(?ms)^## ' + [regex]::Escape($label) + '\r?\n(.*?)(?=^## |\z)')
         Assert $match.Success "Missing family section for $directory"
         $section = $match.Groups[1].Value
+    }
+    foreach ($row in [regex]::Matches($section, '(?m)^\|.*\|$')) {
+        $count = [regex]::Matches($row.Value, '!\[').Count
+        Assert ($count -le 14) "Crowded palette row in $directory ($count colors)"
     }
     foreach ($name in $p.colors.Keys) {
         $hex = $p.colors[$name]

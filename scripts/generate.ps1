@@ -103,12 +103,12 @@ function To-Css($palette) {
     return ($lines -join "`n") + "`n"
 }
 
-function Swatch-Cell($palette, [string]$role) {
+function Swatch-Cell($palette, [string]$role, [string]$assetPath = 'assets/swatches') {
     $name = $palette.roles[$role]
     $hex = $palette.colors[$name]
     $id = $hex.Substring(1).ToLowerInvariant()
     $swatches[$id] = $hex
-    return "![${hex}](assets/swatches/$id.svg) ``$hex`` ($name)"
+    return "![${hex}]($assetPath/$id.svg) ``$hex`` ($name)"
 }
 
 function Variant-Label([string]$family, [string]$variant) {
@@ -131,13 +131,24 @@ function Color-Group([string]$family, [string]$name) {
             return 'Accents'
         }
         'gruvbox' {
-            if ($name -match '^(dark|light|gray)') { return $Matches[1] }
-            if ($name -match '^(bright|neutral|faded)_') { return $Matches[1] + ' accents' }
+            if ($name -match '^(dark|light|gray)') {
+                return [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($Matches[1])
+            }
+            if ($name -match '^(bright|neutral|faded)_') {
+                return [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($Matches[1]) + ' accents'
+            }
         }
         'kanagawa' {
-            if ($name -match '^dragon') { return 'Dragon' }
-            if ($name -match '^lotus') { return 'Lotus' }
-            return 'Wave and shared'
+            $prefix = if ($name -match '^dragon') { 'Dragon' }
+                elseif ($name -match '^lotus') { 'Lotus' }
+                else { 'Wave and shared' }
+            $hue = if ($name -match 'blue|aqua|cyan|teal') { 'Blues and aquas' }
+                elseif ($name -match 'green') { 'Greens' }
+                elseif ($name -match 'red|pink') { 'Reds and pinks' }
+                elseif ($name -match 'yellow|orange') { 'Yellows and oranges' }
+                elseif ($name -match 'violet') { 'Violets' }
+                else { 'Neutrals' }
+            return "${prefix}: $hue"
         }
         'nord' {
             $number = [int]$name.Substring(4)
@@ -147,10 +158,21 @@ function Color-Group([string]$family, [string]$name) {
             return 'Aurora'
         }
         'tokyonight' {
-            if ($name -match '^(diff|git|rainbow|terminal)\.') { return $Matches[1] }
-            if ($name -match '^(bg|fg|border|dark|comment|terminal_black)') { return 'Interface' }
+            if ($name -match '^terminal\..*_bright$') { return 'Terminal bright' }
+            if ($name -match '^terminal\.') { return 'Terminal normal' }
+            if ($name -match '^(diff|git|rainbow)\.') {
+                return [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($Matches[1])
+            }
+            if ($name -match '^bg') { return 'Backgrounds' }
+            if ($name -match '^fg') { return 'Foregrounds' }
+            if ($name -match '^(border|dark|comment|terminal_black|black$)') { return 'Interface details' }
             if ($name -match '^(error|warning|info|hint|todo)$') { return 'Diagnostics' }
-            return 'Palette'
+            if ($name -match '^(blue|cyan|teal)') { return 'Blues and aquas' }
+            if ($name -match '^green') { return 'Greens' }
+            if ($name -match '^(red|pink)') { return 'Reds and pinks' }
+            if ($name -match '^(yellow|orange)') { return 'Yellows and oranges' }
+            if ($name -match '^(magenta|purple)') { return 'Violets' }
+            return 'Other palette colors'
         }
     }
     throw "No group for $family color $name"
@@ -169,8 +191,30 @@ function Add-Color-Table($lines, $palette) {
     }
     $lines.Add('| Group | Colors |')
     $lines.Add('| --- | --- |')
-    foreach ($group in $groups.Keys) {
-        $lines.Add("| $group | $($groups[$group] -join ' &middot; ') |")
+    $preferredOrder = switch ($palette.family) {
+        'kanagawa' {
+            foreach ($prefix in @('Wave and shared', 'Dragon', 'Lotus')) {
+                foreach ($hue in @('Neutrals', 'Blues and aquas', 'Greens', 'Reds and pinks', 'Yellows and oranges', 'Violets')) {
+                    "${prefix}: $hue"
+                }
+            }
+        }
+        'tokyonight' {
+            'Backgrounds', 'Foregrounds', 'Interface details', 'Blues and aquas', 'Greens',
+            'Reds and pinks', 'Yellows and oranges', 'Violets', 'Other palette colors',
+            'Diagnostics', 'Diff', 'Git', 'Rainbow', 'Terminal normal', 'Terminal bright'
+        }
+    }
+    $orderedGroups = @($preferredOrder | Where-Object { $groups.Contains($_) }) +
+        @($groups.Keys | Where-Object { $_ -notin $preferredOrder })
+    foreach ($group in $orderedGroups) {
+        $entries = $groups[$group]
+        $pages = [int][Math]::Ceiling($entries.Count / 14)
+        for ($offset = 0; $offset -lt $entries.Count; $offset += 14) {
+            $label = if ($pages -gt 1) { "$group ($([int]($offset / 14) + 1)/$pages)" } else { $group }
+            $chunk = $entries.GetRange($offset, [Math]::Min(14, $entries.Count - $offset))
+            $lines.Add("| $label | $($chunk -join ' &middot; ') |")
+        }
     }
     $lines.Add('')
 }
@@ -223,8 +267,11 @@ foreach ($family in $families.Keys) {
         $familyPage.Add('')
         $familyPage.Add('## Variants')
         $familyPage.Add('')
+        $familyPage.Add('| Variant | Primary | Secondary | Text | Background |')
+        $familyPage.Add('| --- | --- | --- | --- | --- |')
     }
     $sharedPalette = $null
+    $sharedDownloads = [Collections.Generic.List[string]]::new()
     foreach ($variant in $variantSets[$family]) {
         $relative = "palettes/$family/$variant"
         $path = Join-Path $root "$($relative.Replace('/', [IO.Path]::DirectorySeparatorChar))\palette.json"
@@ -254,7 +301,9 @@ foreach ($family in $families.Keys) {
             } elseif ((ConvertTo-Json -InputObject $p.colors -Depth 10 -Compress) -cne (ConvertTo-Json -InputObject $sharedPalette.colors -Depth 10 -Compress)) {
                 throw "Shared palette differs: $path"
             }
-            $familyPage.Add("- [$label]($variant/): [JSON]($variant/palette.json) &middot; [YAML]($variant/palette.yaml) &middot; [XML]($variant/palette.xml) &middot; [CSS]($variant/palette.css)")
+            $familyCells = foreach ($role in @('primary','secondary','text','background')) { Swatch-Cell $p $role '../../assets/swatches' }
+            $familyPage.Add("| [$label]($variant/) | $($familyCells -join ' | ') |")
+            $sharedDownloads.Add("- $label`: [JSON]($variant/palette.json) &middot; [YAML]($variant/palette.yaml) &middot; [XML]($variant/palette.xml) &middot; [CSS]($variant/palette.css)")
         } else {
             $familyPage.Add("## $label")
             $familyPage.Add('')
@@ -265,8 +314,16 @@ foreach ($family in $families.Keys) {
     }
     if ($shared) {
         $familyPage.Add('')
+        $familyPage.Add('### Download formats')
+        $familyPage.Add('')
+        foreach ($download in $sharedDownloads) { $familyPage.Add($download) }
+        $familyPage.Add('')
         $familyPage.Add('## Full palette')
         $familyPage.Add('')
+        if ($family -eq 'kanagawa') {
+            $familyPage.Add('Groups follow the color names, not exclusive variant usage; colors may be shared across themes.')
+            $familyPage.Add('')
+        }
         Add-Color-Table $familyPage $sharedPalette
     }
     Add-Output "palettes/$family/README.md" (($familyPage -join "`n").TrimEnd() + "`n")

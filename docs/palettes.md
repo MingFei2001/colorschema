@@ -5,7 +5,9 @@ variant. The adjacent YAML, XML, and CSS files, root and family README pages,
 and local SVG swatches are generated from these records. Each family page
 shows all named colors in compact grouped rows, with swatches and hex values.
 Gruvbox and Kanagawa show their shared palettes once rather than repeating
-them for every variant.
+them for every variant, with a summary of the variant roles above. Kanagawa's
+groups use color names for navigation, not exclusive theme usage. Long groups
+are split into rows of at most 14 colors to keep the visual reference readable.
 
 ## Data model
 
