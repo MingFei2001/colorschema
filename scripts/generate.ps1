@@ -274,7 +274,7 @@ foreach ($family in $families.Keys) {
     $sharedDownloads = [Collections.Generic.List[string]]::new()
     foreach ($variant in $variantSets[$family]) {
         $relative = "palettes/$family/$variant"
-        $path = Join-Path $root "$($relative.Replace('/', [IO.Path]::DirectorySeparatorChar))\palette.json"
+        $path = Join-Path $root 'palettes' $family $variant 'palette.json'
         if (!(Test-Path -LiteralPath $path)) { throw "Missing $path" }
         $p = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json -AsHashtable
         if ($p.family -cne $family -or $p.variant -cne $variant) { throw "Identity mismatch: $path" }

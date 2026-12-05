@@ -105,7 +105,7 @@ foreach ($file in $palettes) {
         $id = $hex.Substring(1).ToLowerInvariant()
         $entry = "![${hex}](../../assets/swatches/$id.svg)&nbsp;``$name``&nbsp;``$hex``"
         Assert (([regex]::Matches($section, [regex]::Escape($entry))).Count -eq 1) "Missing or duplicate family swatch $name in $directory"
-        $swatch = Join-Path $root "assets\swatches\$id.svg"
+        $swatch = Join-Path $root 'assets' 'swatches' "$id.svg"
         Assert (Test-Path -LiteralPath $swatch) "Missing family swatch $swatch"
         if ($seenSwatches.Add($id)) {
             $svg = [Xml.XmlDocument]::new()
@@ -142,7 +142,7 @@ foreach ($file in $palettes) {
         Assert ($declarations["--$role"] -ceq "var($var)") "Incorrect CSS role $role in $directory"
         $hex = $p.colors[$p.roles[$role]]
         $id = $hex.Substring(1).ToLowerInvariant()
-        $swatch = Join-Path $root "assets\swatches\$id.svg"
+        $swatch = Join-Path $root 'assets' 'swatches' "$id.svg"
         Assert (Test-Path -LiteralPath $swatch) "Missing swatch $swatch"
         $svg = [Xml.XmlDocument]::new()
         $svg.Load($swatch)
@@ -169,7 +169,7 @@ $examples = @(
     @('tokyonight','night','bg','#1A1B26')
 )
 foreach ($example in $examples) {
-    $path = Join-Path $root "palettes\$($example[0])\$($example[1])\palette.json"
+    $path = Join-Path $root 'palettes' $example[0] $example[1] 'palette.json'
     $p = Get-Content -Raw $path | ConvertFrom-Json -AsHashtable
     Assert ($p.colors[$example[2]] -ceq $example[3]) "Upstream example mismatch: $path $($example[2])"
 }
@@ -180,8 +180,8 @@ try {
     foreach ($item in @('palettes','assets','scripts','README.md')) {
         Copy-Item -LiteralPath (Join-Path $root $item) -Destination $temp -Recurse
     }
-    $script = Join-Path $temp 'scripts\generate.ps1'
-    $path = Join-Path $temp 'palettes\catppuccin\mocha\palette.json'
+    $script = Join-Path $temp 'scripts' 'generate.ps1'
+    $path = Join-Path $temp 'palettes' 'catppuccin' 'mocha' 'palette.json'
     $original = [IO.File]::ReadAllText($path)
     $p = $original | ConvertFrom-Json -AsHashtable
     $p.roles.primary = 'not-a-color'
@@ -198,7 +198,7 @@ try {
     Assert $rejected 'Check mode must reject out-of-date outputs'
 
     [IO.File]::WriteAllText($path, $original)
-    $path = Join-Path $temp 'palettes\tokyonight\moon\palette.json'
+    $path = Join-Path $temp 'palettes' 'tokyonight' 'moon' 'palette.json'
     $p = Get-Content -Raw $path | ConvertFrom-Json -AsHashtable
     $p.colors['git-add'] = '#123456'
     [IO.File]::WriteAllText($path, ($p | ConvertTo-Json -Depth 20))

@@ -45,14 +45,32 @@ CSS includes the source URL in a comment.
 
 ## Regeneration
 
-Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell),
-then, from the repository root:
+Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
+(`pwsh`) and run these commands from the repository root. The Bash entry
+points also require Bash; they call the same PowerShell scripts rather than
+maintaining a separate generator.
+
+PowerShell:
 
 ```powershell
 pwsh -NoProfile -File .\scripts\generate.ps1
 pwsh -NoProfile -File .\scripts\generate.ps1 -Check
 pwsh -NoProfile -File .\scripts\test.ps1
 ```
+
+Bash:
+
+```bash
+bash scripts/generate.sh
+bash scripts/generate.sh --check
+bash scripts/test.sh
+```
+
+`generate` updates generated formats, READMEs and swatches; its check mode
+reports differences without writing files. `test` first checks generated
+output, then validates the palettes, exports, links, swatches and regression
+cases. Both commands return a nonzero exit status on errors. The Bash entry
+points can also be called from another working directory.
 
 Edit canonical JSON rather than generated files. When adding a variant, update
 the expected family and variant lists in the generator and tests, provide

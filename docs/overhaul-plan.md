@@ -94,3 +94,14 @@ Actual Markdown will embed local swatch assets rather than the word â€œswatch.â€
 - Strictly parse every JSON, YAML, and XML output; validate CSS syntax/variable names and ensure required roles resolve. Round-trip/compare each output's represented colors and roles against canonical data, including missing-value handling and naming collisions.
 - Confirm each README row, role name, hex code, local link, and SVG swatch matches the canonical source; exercise light and dark variants and verify GitHub Markdown rendering of the local images. No external image service should be required.
 - Run generation twice and require no diff on the second run. Document the required runtime, installation, regeneration, and validation commands. Avoid introducing a framework beyond what the generator and format parsing require.
+
+## Follow-up: Linux verification
+
+The Bash entry points have been pre-tested on Windows with Git Bash, not on
+Linux. On a Linux machine with Bash and PowerShell 7 installed:
+
+1. Run `bash scripts/generate.sh --check` and `bash scripts/test.sh`.
+2. Run `bash scripts/generate.sh` twice and confirm there are no generated
+   changes, including line endings, compared with the checked-in output.
+3. Check invocation from another working directory, error propagation, and the
+   missing-`pwsh` message; record the Linux distribution and PowerShell version.
