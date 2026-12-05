@@ -45,20 +45,17 @@ CSS includes the source URL in a comment.
 
 ## Regeneration
 
-Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
-(`pwsh`) and run these commands from the repository root. The Bash entry
-points also require Bash; they call the same PowerShell scripts rather than
-maintaining a separate generator.
+Install [Python 3.8 or newer](https://www.python.org/downloads/). No additional
+packages or PowerShell installation are required. From the repository root:
 
-PowerShell:
-
-```powershell
-pwsh -NoProfile -File .\scripts\generate.ps1
-pwsh -NoProfile -File .\scripts\generate.ps1 -Check
-pwsh -NoProfile -File .\scripts\test.ps1
+```sh
+python3 scripts/generate.py
+python3 scripts/generate.py --check
+python3 scripts/test.py
 ```
 
-Bash:
+On Windows, use `python` instead of `python3` if that is the installed command.
+Alternatively, the Bash entry points select an available Python 3 interpreter:
 
 ```bash
 bash scripts/generate.sh
@@ -71,6 +68,9 @@ reports differences without writing files. `test` first checks generated
 output, then validates the palettes, exports, links, swatches and regression
 cases. Both commands return a nonzero exit status on errors. The Bash entry
 points can also be called from another working directory.
+
+The former `scripts/generate.ps1` and `scripts/test.ps1` commands have been
+replaced by the Python commands above.
 
 Edit canonical JSON rather than generated files. When adding a variant, update
 the expected family and variant lists in the generator and tests, provide

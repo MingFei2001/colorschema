@@ -97,11 +97,11 @@ Actual Markdown will embed local swatch assets rather than the word â€œswatch.â€
 
 ## Follow-up: Linux verification
 
-The Bash entry points have been pre-tested on Windows with Git Bash, not on
-Linux. On a Linux machine with Bash and PowerShell 7 installed:
+The Python implementation and Bash entry points have been pre-tested on
+Windows, not on Linux. On a Linux machine with Bash and Python 3.8 or newer:
 
 1. Run `bash scripts/generate.sh --check` and `bash scripts/test.sh`.
 2. Run `bash scripts/generate.sh` twice and confirm there are no generated
    changes, including line endings, compared with the checked-in output.
 3. Check invocation from another working directory, error propagation, and the
-   missing-`pwsh` message; record the Linux distribution and PowerShell version.
+   missing-Python message; record the Linux distribution and Python version.
