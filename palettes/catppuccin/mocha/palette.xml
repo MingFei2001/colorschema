@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<palette>
+  <entry name="family">catppuccin</entry>
+  <entry name="variant">mocha</entry>
+  <entry name="appearance">dark</entry>
+  <entry name="source" type="object">
+    <entry name="url">https://github.com/catppuccin/palette/blob/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json</entry>
+    <entry name="role_url">https://github.com/catppuccin/palette/blob/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json</entry>
+    <entry name="license">MIT</entry>
+  </entry>
+  <entry name="roles" type="object">
+    <entry name="primary">blue</entry>
+    <entry name="secondary">mauve</entry>
+    <entry name="text">text</entry>
+    <entry name="background">base</entry>
+  </entry>
+  <entry name="role_notes">Base and text follow Catppuccin names; blue and mauve are reference accents selected from the official palette.</entry>
+  <entry name="colors" type="object">
+    <entry name="rosewater">#F5E0DC</entry>
+    <entry name="flamingo">#F2CDCD</entry>
+    <entry name="pink">#F5C2E7</entry>
+    <entry name="mauve">#CBA6F7</entry>
+    <entry name="red">#F38BA8</entry>
+    <entry name="maroon">#EBA0AC</entry>
+    <entry name="peach">#FAB387</entry>
+    <entry name="yellow">#F9E2AF</entry>
+    <entry name="green">#A6E3A1</entry>
+    <entry name="teal">#94E2D5</entry>
+    <entry name="sky">#89DCEB</entry>
+    <entry name="sapphire">#74C7EC</entry>
+    <entry name="blue">#89B4FA</entry>
+    <entry name="lavender">#B4BEFE</entry>
+    <entry name="text">#CDD6F4</entry>
+    <entry name="subtext1">#BAC2DE</entry>
+    <entry name="subtext0">#A6ADC8</entry>
+    <entry name="overlay2">#9399B2</entry>
+    <entry name="overlay1">#7F849C</entry>
+    <entry name="overlay0">#6C7086</entry>
+    <entry name="surface2">#585B70</entry>
+    <entry name="surface1">#45475A</entry>
+    <entry name="surface0">#313244</entry>
+    <entry name="base">#1E1E2E</entry>
+    <entry name="mantle">#181825</entry>
+    <entry name="crust">#11111B</entry>
+  </entry>
+</palette>

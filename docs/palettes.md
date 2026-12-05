@@ -1,0 +1,66 @@
+# Palette data and maintenance
+
+Every `palettes/<family>/<variant>/palette.json` is the canonical record for a
+variant. The adjacent YAML, XML, and CSS files, root README, and local SVG
+swatches are generated from these records.
+
+## Data model
+
+- `family`, `variant`, and `appearance` identify the palette.
+- `source.url` links to the exact upstream revision used for the color values;
+  `source.role_url` links to the source used for role assignments.
+  `source.license` identifies the upstream license.
+- `colors` maps upstream color names to uppercase six-digit RGB hex values.
+  A null value means the upstream entry has no color, such as `NONE`; it is not
+  a black or transparent color. Nested Tokyo Night names use dotted paths
+  (for example `git.add` and `terminal.blue`); rainbow entries use one-based
+  indices.
+- `roles` maps `primary`, `secondary`, `text`, and `background` to keys in
+  `colors`. All four must resolve to a color. `role_notes` explains the
+  selection: upstream foreground and background are used where defined, while
+  primary and secondary are comparison accents and are not necessarily
+  upstream-defined UI roles.
+
+Kanagawa exposes a shared named palette for all three themes, and Gruvbox
+exposes a shared base palette with appearance- and contrast-dependent role
+mappings. Each of their variants therefore contains that family's complete
+base palette. Everforest combines the relevant background and foreground
+palettes for each contrast and appearance. Tokyo Night uses upstream's
+pre-resolved default exports, including derived colors; Day uses its upstream
+default light settings. Nord is one palette shown in the recommended dark
+context; its four color groups are not separate variants.
+
+YAML preserves the JSON data model. XML represents each field as an `entry`
+with a `name` attribute; nested maps have `type="object"`, and nulls have
+`type="null"`. CSS projects color entries into `--color-<name>` custom
+properties, replacing dots in names with hyphens, and roles into `--primary`,
+`--secondary`, `--text`, and `--background` references. Missing colors become
+comments, not CSS declarations. Metadata is available in JSON, YAML, and XML;
+CSS includes the source URL in a comment.
+
+## Regeneration
+
+Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell),
+then, from the repository root:
+
+```powershell
+pwsh -NoProfile -File .\scripts\generate.ps1
+pwsh -NoProfile -File .\scripts\generate.ps1 -Check
+pwsh -NoProfile -File .\scripts\test.ps1
+```
+
+Edit canonical JSON rather than generated files. When adding a variant, update
+the expected family and variant lists in the generator and tests, provide
+pinned sources and license notices, and select and explain the four roles.
+The generator rejects invalid colors, unresolved roles, collisions in CSS
+names, missing variants, and unexpected generated files. When a color or
+variant is removed, explicitly remove any reported stale generated files.
+
+## Migration
+
+Old paths such as `kanagawa/kanagawa.json` and `tokyonight/tokyonight.css`
+were replaced by `palettes/<family>/<variant>/palette.<format>`. Choose the
+variant explicitly; the old files are not maintained as compatibility copies.
+The old files mixed different schemas and sometimes contained invalid JSON,
+XML, or YAML, so consumers should adopt the new schema rather than only
+changing the path.

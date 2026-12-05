@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<palette>
+  <entry name="family">tokyonight</entry>
+  <entry name="variant">moon</entry>
+  <entry name="appearance">dark</entry>
+  <entry name="source" type="object">
+    <entry name="url">https://github.com/folke/tokyonight.nvim/blob/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/extras/lua/tokyonight_moon.lua</entry>
+    <entry name="role_url">https://github.com/folke/tokyonight.nvim/blob/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/extras/lua/tokyonight_moon.lua</entry>
+    <entry name="license">Apache-2.0</entry>
+  </entry>
+  <entry name="roles" type="object">
+    <entry name="primary">blue</entry>
+    <entry name="secondary">magenta</entry>
+    <entry name="text">fg</entry>
+    <entry name="background">bg</entry>
+  </entry>
+  <entry name="role_notes">fg and bg are default foreground/background; blue and magenta are reference accents from the resolved default palette.</entry>
+  <entry name="colors" type="object">
+    <entry name="bg">#222436</entry>
+    <entry name="bg_dark">#1E2030</entry>
+    <entry name="bg_dark1">#191B29</entry>
+    <entry name="bg_float">#1E2030</entry>
+    <entry name="bg_highlight">#2F334D</entry>
+    <entry name="bg_popup">#1E2030</entry>
+    <entry name="bg_search">#3E68D7</entry>
+    <entry name="bg_sidebar">#1E2030</entry>
+    <entry name="bg_statusline">#1E2030</entry>
+    <entry name="bg_visual">#2D3F76</entry>
+    <entry name="black">#1B1D2B</entry>
+    <entry name="blue">#82AAFF</entry>
+    <entry name="blue0">#3E68D7</entry>
+    <entry name="blue1">#65BCFF</entry>
+    <entry name="blue2">#0DB9D7</entry>
+    <entry name="blue5">#89DDFF</entry>
+    <entry name="blue6">#B4F9F8</entry>
+    <entry name="blue7">#394B70</entry>
+    <entry name="border">#1B1D2B</entry>
+    <entry name="border_highlight">#589ED7</entry>
+    <entry name="comment">#636DA6</entry>
+    <entry name="cyan">#86E1FC</entry>
+    <entry name="dark3">#545C7E</entry>
+    <entry name="dark5">#737AA2</entry>
+    <entry name="diff.add">#2A4556</entry>
+    <entry name="diff.change">#252A3F</entry>
+    <entry name="diff.delete">#4B2A3D</entry>
+    <entry name="diff.text">#394B70</entry>
+    <entry name="error">#C53B53</entry>
+    <entry name="fg">#C8D3F5</entry>
+    <entry name="fg_dark">#828BB8</entry>
+    <entry name="fg_float">#C8D3F5</entry>
+    <entry name="fg_gutter">#3B4261</entry>
+    <entry name="fg_sidebar">#828BB8</entry>
+    <entry name="git.add">#B8DB87</entry>
+    <entry name="git.change">#7CA1F2</entry>
+    <entry name="git.delete">#E26A75</entry>
+    <entry name="git.ignore">#545C7E</entry>
+    <entry name="green">#C3E88D</entry>
+    <entry name="green1">#4FD6BE</entry>
+    <entry name="green2">#41A6B5</entry>
+    <entry name="hint">#4FD6BE</entry>
+    <entry name="info">#0DB9D7</entry>
+    <entry name="magenta">#C099FF</entry>
+    <entry name="magenta2">#FF007C</entry>
+    <entry name="none" type="null" />
+    <entry name="orange">#FF966C</entry>
+    <entry name="purple">#FCA7EA</entry>
+    <entry name="rainbow.1">#82AAFF</entry>
+    <entry name="rainbow.2">#FFC777</entry>
+    <entry name="rainbow.3">#C3E88D</entry>
+    <entry name="rainbow.4">#4FD6BE</entry>
+    <entry name="rainbow.5">#C099FF</entry>
+    <entry name="rainbow.6">#FCA7EA</entry>
+    <entry name="rainbow.7">#FF966C</entry>
+    <entry name="rainbow.8">#FF757F</entry>
+    <entry name="red">#FF757F</entry>
+    <entry name="red1">#C53B53</entry>
+    <entry name="teal">#4FD6BE</entry>
+    <entry name="terminal.black">#1B1D2B</entry>
+    <entry name="terminal.black_bright">#444A73</entry>
+    <entry name="terminal.blue">#82AAFF</entry>
+    <entry name="terminal.blue_bright">#9AB8FF</entry>
+    <entry name="terminal.cyan">#86E1FC</entry>
+    <entry name="terminal.cyan_bright">#B2EBFF</entry>
+    <entry name="terminal.green">#C3E88D</entry>
+    <entry name="terminal.green_bright">#C7FB6D</entry>
+    <entry name="terminal.magenta">#C099FF</entry>
+    <entry name="terminal.magenta_bright">#CAABFF</entry>
+    <entry name="terminal.red">#FF757F</entry>
+    <entry name="terminal.red_bright">#FF8D94</entry>
+    <entry name="terminal.white">#828BB8</entry>
+    <entry name="terminal.white_bright">#C8D3F5</entry>
+    <entry name="terminal.yellow">#FFC777</entry>
+    <entry name="terminal.yellow_bright">#FFD8AB</entry>
+    <entry name="terminal_black">#444A73</entry>
+    <entry name="todo">#82AAFF</entry>
+    <entry name="warning">#FFC777</entry>
+    <entry name="yellow">#FFC777</entry>
+  </entry>
+</palette>

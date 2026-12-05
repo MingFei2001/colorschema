@@ -1,0 +1,33 @@
+/* Generated from palette.json. Source: https://github.com/catppuccin/palette/blob/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json */
+:root {
+  --color-rosewater: #F2D5CF;
+  --color-flamingo: #EEBEBE;
+  --color-pink: #F4B8E4;
+  --color-mauve: #CA9EE6;
+  --color-red: #E78284;
+  --color-maroon: #EA999C;
+  --color-peach: #EF9F76;
+  --color-yellow: #E5C890;
+  --color-green: #A6D189;
+  --color-teal: #81C8BE;
+  --color-sky: #99D1DB;
+  --color-sapphire: #85C1DC;
+  --color-blue: #8CAAEE;
+  --color-lavender: #BABBF1;
+  --color-text: #C6D0F5;
+  --color-subtext1: #B5BFE2;
+  --color-subtext0: #A5ADCE;
+  --color-overlay2: #949CBB;
+  --color-overlay1: #838BA7;
+  --color-overlay0: #737994;
+  --color-surface2: #626880;
+  --color-surface1: #51576D;
+  --color-surface0: #414559;
+  --color-base: #303446;
+  --color-mantle: #292C3C;
+  --color-crust: #232634;
+  --primary: var(--color-blue);
+  --secondary: var(--color-mauve);
+  --text: var(--color-text);
+  --background: var(--color-base);
+}
