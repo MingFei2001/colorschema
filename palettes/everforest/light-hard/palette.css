@@ -1,0 +1,35 @@
+/* Generated from palette.json. Source: https://github.com/sainnhe/everforest/blob/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim */
+:root {
+  --color-bg_dim: #F2EFDF;
+  --color-bg0: #FFFBEF;
+  --color-bg1: #F8F5E4;
+  --color-bg2: #F2EFDF;
+  --color-bg3: #EDEADA;
+  --color-bg4: #E8E5D5;
+  --color-bg5: #BEC5B2;
+  --color-bg_visual: #F0F2D4;
+  --color-bg_red: #FFE7DE;
+  --color-bg_yellow: #FEF2D5;
+  --color-bg_green: #F3F5D9;
+  --color-bg_blue: #ECF5ED;
+  --color-bg_purple: #FCECED;
+  --color-fg: #5C6A72;
+  --color-red: #F85552;
+  --color-orange: #F57D26;
+  --color-yellow: #DFA000;
+  --color-green: #8DA101;
+  --color-aqua: #35A77C;
+  --color-blue: #3A94C5;
+  --color-purple: #DF69BA;
+  --color-grey0: #A6B0A0;
+  --color-grey1: #939F91;
+  --color-grey2: #829181;
+  --color-statusline1: #93B259;
+  --color-statusline2: #708089;
+  --color-statusline3: #E66868;
+  /* --color-none has no color (null). */
+  --primary: var(--color-green);
+  --secondary: var(--color-blue);
+  --text: var(--color-fg);
+  --background: var(--color-bg0);
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<palette>
+  <entry name="family">gruvbox</entry>
+  <entry name="variant">dark-hard</entry>
+  <entry name="appearance">dark</entry>
+  <entry name="source" type="object">
+    <entry name="url">https://github.com/morhetz/gruvbox/blob/ef8864bb42bf244f0295d1c5a403b27e3d139695/colors/gruvbox.vim</entry>
+    <entry name="role_url">https://github.com/morhetz/gruvbox/blob/ef8864bb42bf244f0295d1c5a403b27e3d139695/colors/gruvbox.vim</entry>
+    <entry name="license">MIT/X11</entry>
+  </entry>
+  <entry name="roles" type="object">
+    <entry name="primary">bright_blue</entry>
+    <entry name="secondary">bright_aqua</entry>
+    <entry name="text">light1</entry>
+    <entry name="background">dark0_hard</entry>
+  </entry>
+  <entry name="role_notes">Foreground is fg1 and background is bg0 under the upstream appearance and contrast settings; blue and aqua are reference accents.</entry>
+  <entry name="colors" type="object">
+    <entry name="dark0_hard">#1D2021</entry>
+    <entry name="dark0">#282828</entry>
+    <entry name="dark0_soft">#32302F</entry>
+    <entry name="dark1">#3C3836</entry>
+    <entry name="dark2">#504945</entry>
+    <entry name="dark3">#665C54</entry>
+    <entry name="dark4">#7C6F64</entry>
+    <entry name="dark4_256">#7C6F64</entry>
+    <entry name="gray_245">#928374</entry>
+    <entry name="gray_244">#928374</entry>
+    <entry name="light0_hard">#F9F5D7</entry>
+    <entry name="light0">#FBF1C7</entry>
+    <entry name="light0_soft">#F2E5BC</entry>
+    <entry name="light1">#EBDBB2</entry>
+    <entry name="light2">#D5C4A1</entry>
+    <entry name="light3">#BDAE93</entry>
+    <entry name="light4">#A89984</entry>
+    <entry name="light4_256">#A89984</entry>
+    <entry name="bright_red">#FB4934</entry>
+    <entry name="bright_green">#B8BB26</entry>
+    <entry name="bright_yellow">#FABD2F</entry>
+    <entry name="bright_blue">#83A598</entry>
+    <entry name="bright_purple">#D3869B</entry>
+    <entry name="bright_aqua">#8EC07C</entry>
+    <entry name="bright_orange">#FE8019</entry>
+    <entry name="neutral_red">#CC241D</entry>
+    <entry name="neutral_green">#98971A</entry>
+    <entry name="neutral_yellow">#D79921</entry>
+    <entry name="neutral_blue">#458588</entry>
+    <entry name="neutral_purple">#B16286</entry>
+    <entry name="neutral_aqua">#689D6A</entry>
+    <entry name="neutral_orange">#D65D0E</entry>
+    <entry name="faded_red">#9D0006</entry>
+    <entry name="faded_green">#79740E</entry>
+    <entry name="faded_yellow">#B57614</entry>
+    <entry name="faded_blue">#076678</entry>
+    <entry name="faded_purple">#8F3F71</entry>
+    <entry name="faded_aqua">#427B58</entry>
+    <entry name="faded_orange">#AF3A03</entry>
+  </entry>
+</palette>

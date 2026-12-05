@@ -1,0 +1,47 @@
+{
+  "family": "everforest",
+  "variant": "light-soft",
+  "appearance": "light",
+  "source": {
+    "url": "https://github.com/sainnhe/everforest/blob/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+    "role_url": "https://github.com/sainnhe/everforest/blob/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+    "license": "MIT"
+  },
+  "roles": {
+    "primary": "green",
+    "secondary": "blue",
+    "text": "fg",
+    "background": "bg0"
+  },
+  "role_notes": "fg and bg0 are default foreground/background; green and blue are reference accents selected from the official palette.",
+  "colors": {
+    "bg_dim": "#E5DFC5",
+    "bg0": "#F3EAD3",
+    "bg1": "#EAE4CA",
+    "bg2": "#E5DFC5",
+    "bg3": "#DDD8BE",
+    "bg4": "#D8D3BA",
+    "bg5": "#B9C0AB",
+    "bg_visual": "#E1E4BD",
+    "bg_red": "#FADBD0",
+    "bg_yellow": "#F1E4C5",
+    "bg_green": "#E5E6C5",
+    "bg_blue": "#E1E7DD",
+    "bg_purple": "#F1DDD4",
+    "fg": "#5C6A72",
+    "red": "#F85552",
+    "orange": "#F57D26",
+    "yellow": "#DFA000",
+    "green": "#8DA101",
+    "aqua": "#35A77C",
+    "blue": "#3A94C5",
+    "purple": "#DF69BA",
+    "grey0": "#A6B0A0",
+    "grey1": "#939F91",
+    "grey2": "#829181",
+    "statusline1": "#93B259",
+    "statusline2": "#708089",
+    "statusline3": "#E66868",
+    "none": null
+  }
+}

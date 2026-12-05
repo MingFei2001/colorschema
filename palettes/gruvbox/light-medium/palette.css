@@ -1,0 +1,46 @@
+/* Generated from palette.json. Source: https://github.com/morhetz/gruvbox/blob/ef8864bb42bf244f0295d1c5a403b27e3d139695/colors/gruvbox.vim */
+:root {
+  --color-dark0_hard: #1D2021;
+  --color-dark0: #282828;
+  --color-dark0_soft: #32302F;
+  --color-dark1: #3C3836;
+  --color-dark2: #504945;
+  --color-dark3: #665C54;
+  --color-dark4: #7C6F64;
+  --color-dark4_256: #7C6F64;
+  --color-gray_245: #928374;
+  --color-gray_244: #928374;
+  --color-light0_hard: #F9F5D7;
+  --color-light0: #FBF1C7;
+  --color-light0_soft: #F2E5BC;
+  --color-light1: #EBDBB2;
+  --color-light2: #D5C4A1;
+  --color-light3: #BDAE93;
+  --color-light4: #A89984;
+  --color-light4_256: #A89984;
+  --color-bright_red: #FB4934;
+  --color-bright_green: #B8BB26;
+  --color-bright_yellow: #FABD2F;
+  --color-bright_blue: #83A598;
+  --color-bright_purple: #D3869B;
+  --color-bright_aqua: #8EC07C;
+  --color-bright_orange: #FE8019;
+  --color-neutral_red: #CC241D;
+  --color-neutral_green: #98971A;
+  --color-neutral_yellow: #D79921;
+  --color-neutral_blue: #458588;
+  --color-neutral_purple: #B16286;
+  --color-neutral_aqua: #689D6A;
+  --color-neutral_orange: #D65D0E;
+  --color-faded_red: #9D0006;
+  --color-faded_green: #79740E;
+  --color-faded_yellow: #B57614;
+  --color-faded_blue: #076678;
+  --color-faded_purple: #8F3F71;
+  --color-faded_aqua: #427B58;
+  --color-faded_orange: #AF3A03;
+  --primary: var(--color-faded_blue);
+  --secondary: var(--color-faded_aqua);
+  --text: var(--color-dark1);
+  --background: var(--color-light0);
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<palette>
+  <entry name="family">nord</entry>
+  <entry name="variant">default</entry>
+  <entry name="appearance">dark</entry>
+  <entry name="source" type="object">
+    <entry name="url">https://github.com/nordtheme/nord/blob/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.css</entry>
+    <entry name="role_url">https://www.nordtheme.com/docs/colors-and-palettes/</entry>
+    <entry name="license">MIT</entry>
+  </entry>
+  <entry name="roles" type="object">
+    <entry name="primary">nord8</entry>
+    <entry name="secondary">nord9</entry>
+    <entry name="text">nord6</entry>
+    <entry name="background">nord0</entry>
+  </entry>
+  <entry name="role_notes">Dark-context UI mapping follows Nord documentation: nord8 and nord9 are primary and secondary accents, nord6 plain text, and nord0 background.</entry>
+  <entry name="colors" type="object">
+    <entry name="nord0">#2E3440</entry>
+    <entry name="nord1">#3B4252</entry>
+    <entry name="nord2">#434C5E</entry>
+    <entry name="nord3">#4C566A</entry>
+    <entry name="nord4">#D8DEE9</entry>
+    <entry name="nord5">#E5E9F0</entry>
+    <entry name="nord6">#ECEFF4</entry>
+    <entry name="nord7">#8FBCBB</entry>
+    <entry name="nord8">#88C0D0</entry>
+    <entry name="nord9">#81A1C1</entry>
+    <entry name="nord10">#5E81AC</entry>
+    <entry name="nord11">#BF616A</entry>
+    <entry name="nord12">#D08770</entry>
+    <entry name="nord13">#EBCB8B</entry>
+    <entry name="nord14">#A3BE8C</entry>
+    <entry name="nord15">#B48EAD</entry>
+  </entry>
+</palette>

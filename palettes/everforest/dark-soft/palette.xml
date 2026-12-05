@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<palette>
+  <entry name="family">everforest</entry>
+  <entry name="variant">dark-soft</entry>
+  <entry name="appearance">dark</entry>
+  <entry name="source" type="object">
+    <entry name="url">https://github.com/sainnhe/everforest/blob/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim</entry>
+    <entry name="role_url">https://github.com/sainnhe/everforest/blob/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim</entry>
+    <entry name="license">MIT</entry>
+  </entry>
+  <entry name="roles" type="object">
+    <entry name="primary">green</entry>
+    <entry name="secondary">blue</entry>
+    <entry name="text">fg</entry>
+    <entry name="background">bg0</entry>
+  </entry>
+  <entry name="role_notes">fg and bg0 are default foreground/background; green and blue are reference accents selected from the official palette.</entry>
+  <entry name="colors" type="object">
+    <entry name="bg_dim">#293136</entry>
+    <entry name="bg0">#333C43</entry>
+    <entry name="bg1">#3A464C</entry>
+    <entry name="bg2">#434F55</entry>
+    <entry name="bg3">#4D5960</entry>
+    <entry name="bg4">#555F66</entry>
+    <entry name="bg5">#5D6B66</entry>
+    <entry name="bg_visual">#5C3F4F</entry>
+    <entry name="bg_red">#59464C</entry>
+    <entry name="bg_yellow">#55544A</entry>
+    <entry name="bg_green">#48584E</entry>
+    <entry name="bg_blue">#3F5865</entry>
+    <entry name="bg_purple">#4E4953</entry>
+    <entry name="fg">#D3C6AA</entry>
+    <entry name="red">#E67E80</entry>
+    <entry name="orange">#E69875</entry>
+    <entry name="yellow">#DBBC7F</entry>
+    <entry name="green">#A7C080</entry>
+    <entry name="aqua">#83C092</entry>
+    <entry name="blue">#7FBBB3</entry>
+    <entry name="purple">#D699B6</entry>
+    <entry name="grey0">#7A8478</entry>
+    <entry name="grey1">#859289</entry>
+    <entry name="grey2">#9DA9A0</entry>
+    <entry name="statusline1">#A7C080</entry>
+    <entry name="statusline2">#D3C6AA</entry>
+    <entry name="statusline3">#E67E80</entry>
+    <entry name="none" type="null" />
+  </entry>
+</palette>
