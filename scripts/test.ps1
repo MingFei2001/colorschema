@@ -70,6 +70,36 @@ $seenSwatches = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ord
 foreach ($file in $palettes) {
     $p = Get-Content -Raw -LiteralPath $file.FullName | ConvertFrom-Json -AsHashtable
     $directory = $file.DirectoryName
+    $familyPage = [IO.File]::ReadAllText((Join-Path $file.Directory.Parent.FullName 'README.md'))
+    Assert ($readme.Contains("palettes/$($p.family)/README.md")) "Missing family link for $($p.family)"
+    foreach ($format in @('json','yaml','xml','css')) {
+        Assert ($familyPage.Contains("$($p.variant)/palette.$format")) "Missing $format link for $directory"
+    }
+    if ($p.family -in @('gruvbox','kanagawa')) {
+        $section = $familyPage
+    } else {
+        $label = if ($p.family -eq 'nord') { 'Default (dark context)' } else {
+            [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($p.variant.Replace('-', ' '))
+        }
+        $match = [regex]::Match($familyPage, '(?ms)^## ' + [regex]::Escape($label) + '\r?\n(.*?)(?=^## |\z)')
+        Assert $match.Success "Missing family section for $directory"
+        $section = $match.Groups[1].Value
+    }
+    foreach ($name in $p.colors.Keys) {
+        $hex = $p.colors[$name]
+        if ($null -eq $hex) { continue }
+        $id = $hex.Substring(1).ToLowerInvariant()
+        $entry = "![${hex}](../../assets/swatches/$id.svg) ``$name`` ``$hex``"
+        Assert (([regex]::Matches($section, [regex]::Escape($entry))).Count -eq 1) "Missing or duplicate family swatch $name in $directory"
+        $swatch = Join-Path $root "assets\swatches\$id.svg"
+        Assert (Test-Path -LiteralPath $swatch) "Missing family swatch $swatch"
+        if ($seenSwatches.Add($id)) {
+            $svg = [Xml.XmlDocument]::new()
+            $svg.Load($swatch)
+            $rect = $svg.SelectSingleNode("//*[local-name()='rect']")
+            Assert ($null -ne $rect -and $rect.GetAttribute('fill') -ceq $hex) "Invalid swatch $swatch"
+        }
+    }
     $yaml = Read-YamlSubset (Join-Path $directory 'palette.yaml')
     Assert-Equivalent $p $yaml "YAML differs from JSON: $directory"
     $doc = [Xml.XmlDocument]::new()
@@ -150,7 +180,7 @@ try {
     $p.colors.rosewater = '#123456'
     [IO.File]::WriteAllText($path, ($p | ConvertTo-Json -Depth 20))
     $rejected = $false
-    try { & $script -Check | Out-Null } catch { $rejected = $_.Exception.Message -like '*Generated files differ*' }
+    try { & $script -Check | Out-Null } catch { $rejected = $_.Exception.Message -like '*Generated files differ*' -or $_.Exception.Message -like '*Unexpected generated files*' }
     Assert $rejected 'Check mode must reject out-of-date outputs'
 
     [IO.File]::WriteAllText($path, $original)

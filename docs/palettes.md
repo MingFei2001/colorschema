@@ -1,8 +1,11 @@
 # Palette data and maintenance
 
 Every `palettes/<family>/<variant>/palette.json` is the canonical record for a
-variant. The adjacent YAML, XML, and CSS files, root README, and local SVG
-swatches are generated from these records.
+variant. The adjacent YAML, XML, and CSS files, root and family README pages,
+and local SVG swatches are generated from these records. Each family page
+shows all named colors in compact grouped rows, with swatches and hex values.
+Gruvbox and Kanagawa show their shared palettes once rather than repeating
+them for every variant.
 
 ## Data model
 

@@ -111,6 +111,70 @@ function Swatch-Cell($palette, [string]$role) {
     return "![${hex}](assets/swatches/$id.svg) ``$hex`` ($name)"
 }
 
+function Variant-Label([string]$family, [string]$variant) {
+    if ($family -eq 'nord') { return 'Default (dark context)' }
+    return [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($variant.Replace('-', ' '))
+}
+
+function Color-Group([string]$family, [string]$name) {
+    switch ($family) {
+        'catppuccin' {
+            if ($name -match '^(text|subtext|overlay)') { return 'Text and overlays' }
+            if ($name -match '^(surface|base|mantle|crust)') { return 'Surfaces' }
+            return 'Accents'
+        }
+        'everforest' {
+            if ($name -match '^bg(_dim|\d+)$') { return 'Backgrounds' }
+            if ($name -match '^bg_') { return 'Background accents' }
+            if ($name -match '^(fg|statusline)') { return 'Foreground and status' }
+            if ($name -match '^grey') { return 'Grays' }
+            return 'Accents'
+        }
+        'gruvbox' {
+            if ($name -match '^(dark|light|gray)') { return $Matches[1] }
+            if ($name -match '^(bright|neutral|faded)_') { return $Matches[1] + ' accents' }
+        }
+        'kanagawa' {
+            if ($name -match '^dragon') { return 'Dragon' }
+            if ($name -match '^lotus') { return 'Lotus' }
+            return 'Wave and shared'
+        }
+        'nord' {
+            $number = [int]$name.Substring(4)
+            if ($number -le 3) { return 'Polar Night' }
+            if ($number -le 6) { return 'Snow Storm' }
+            if ($number -le 10) { return 'Frost' }
+            return 'Aurora'
+        }
+        'tokyonight' {
+            if ($name -match '^(diff|git|rainbow|terminal)\.') { return $Matches[1] }
+            if ($name -match '^(bg|fg|border|dark|comment|terminal_black)') { return 'Interface' }
+            if ($name -match '^(error|warning|info|hint|todo)$') { return 'Diagnostics' }
+            return 'Palette'
+        }
+    }
+    throw "No group for $family color $name"
+}
+
+function Add-Color-Table($lines, $palette) {
+    $groups = [ordered]@{}
+    foreach ($name in $palette.colors.Keys) {
+        $hex = $palette.colors[$name]
+        if ($null -eq $hex) { continue }
+        $group = Color-Group $palette.family $name
+        if (!$groups.Contains($group)) { $groups[$group] = [Collections.Generic.List[string]]::new() }
+        $id = $hex.Substring(1).ToLowerInvariant()
+        $swatches[$id] = $hex
+        $groups[$group].Add("![${hex}](../../assets/swatches/$id.svg) ``$name`` ``$hex``")
+    }
+    $lines.Add('| Group | Colors |')
+    $lines.Add('| --- | --- |')
+    foreach ($group in $groups.Keys) {
+        $lines.Add("| $group | $($groups[$group] -join ' &middot; ') |")
+    }
+    $lines.Add('')
+}
+
 $families = [ordered]@{
     catppuccin = @('Catppuccin', 'https://github.com/catppuccin/palette')
     everforest = @('Everforest', 'https://github.com/sainnhe/everforest')
@@ -135,17 +199,32 @@ $readme = [Collections.Generic.List[string]]::new()
     '',
     '**Primary** and **secondary** are comparison accents, not universal upstream UI roles. Text and background represent each variant''s default context. See each JSON file for the exact source and mapping rationale.',
     '',
-    'Select a variant for its full palette in JSON, YAML, XML, and CSS.',
+    'Select a family for its full visual palette, or a variant for JSON, YAML, XML, and CSS files.',
     ''
 ) | ForEach-Object { $readme.Add($_) }
 
 $actualFiles = @(Get-ChildItem (Join-Path $root 'palettes') -Recurse -File -Filter 'palette.json')
 if ($actualFiles.Count -ne 24) { throw "Expected 24 canonical palettes; found $($actualFiles.Count)" }
 foreach ($family in $families.Keys) {
-    $readme.Add("## [$($families[$family][0])]($($families[$family][1]))")
+    $readme.Add("## [$($families[$family][0])](palettes/$family/README.md)")
     $readme.Add('')
     $readme.Add('| Variant | Primary | Secondary | Text | Background |')
     $readme.Add('| --- | --- | --- | --- | --- |')
+    $familyPage = [Collections.Generic.List[string]]::new()
+    $familyPage.Add("# $($families[$family][0])")
+    $familyPage.Add('')
+    $familyPage.Add("[Quick reference](../../README.md) &middot; [Upstream source]($($families[$family][1]))")
+    $familyPage.Add('')
+    $familyPage.Add('Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.')
+    $familyPage.Add('')
+    $shared = $family -in @('gruvbox','kanagawa')
+    if ($shared) {
+        $familyPage.Add('These variants share the same named palette; their selected text, background, and accents differ.')
+        $familyPage.Add('')
+        $familyPage.Add('## Variants')
+        $familyPage.Add('')
+    }
+    $sharedPalette = $null
     foreach ($variant in $variantSets[$family]) {
         $relative = "palettes/$family/$variant"
         $path = Join-Path $root "$($relative.Replace('/', [IO.Path]::DirectorySeparatorChar))\palette.json"
@@ -166,11 +245,31 @@ foreach ($family in $families.Keys) {
         Add-Output "$relative/palette.yaml" ("# Generated from palette.json; do not edit.`n" + (To-Yaml $p) + "`n")
         Add-Output "$relative/palette.xml" (To-Xml $p)
         Add-Output "$relative/palette.css" (To-Css $p)
-        $label = [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($variant.Replace('-', ' '))
-        if ($family -eq 'nord') { $label = 'Default (dark context)' }
+        $label = Variant-Label $family $variant
         $cells = foreach ($role in @('primary','secondary','text','background')) { Swatch-Cell $p $role }
         $readme.Add("| [$label]($relative/) | $($cells -join ' | ') |")
+        if ($shared) {
+            if ($null -eq $sharedPalette) {
+                $sharedPalette = $p
+            } elseif ((ConvertTo-Json -InputObject $p.colors -Depth 10 -Compress) -cne (ConvertTo-Json -InputObject $sharedPalette.colors -Depth 10 -Compress)) {
+                throw "Shared palette differs: $path"
+            }
+            $familyPage.Add("- [$label]($variant/): [JSON]($variant/palette.json) &middot; [YAML]($variant/palette.yaml) &middot; [XML]($variant/palette.xml) &middot; [CSS]($variant/palette.css)")
+        } else {
+            $familyPage.Add("## $label")
+            $familyPage.Add('')
+            $familyPage.Add("[JSON]($variant/palette.json) &middot; [YAML]($variant/palette.yaml) &middot; [XML]($variant/palette.xml) &middot; [CSS]($variant/palette.css)")
+            $familyPage.Add('')
+            Add-Color-Table $familyPage $p
+        }
     }
+    if ($shared) {
+        $familyPage.Add('')
+        $familyPage.Add('## Full palette')
+        $familyPage.Add('')
+        Add-Color-Table $familyPage $sharedPalette
+    }
+    Add-Output "palettes/$family/README.md" (($familyPage -join "`n").TrimEnd() + "`n")
     $readme.Add('')
 }
 @(
@@ -188,6 +287,7 @@ foreach ($id in $swatches.Keys) {
 
 $generated = @(
     Get-ChildItem (Join-Path $root 'palettes') -Recurse -File | Where-Object { $_.Name -in @('palette.yaml','palette.xml','palette.css') }
+    Get-ChildItem (Join-Path $root 'palettes') -Directory | ForEach-Object { Get-ChildItem $_.FullName -File -Filter 'README.md' }
     if (Test-Path (Join-Path $root 'assets/swatches')) { Get-ChildItem (Join-Path $root 'assets/swatches') -File -Filter '*.svg' }
 )
 $stale = @($generated | Where-Object { !$expected.ContainsKey($_.FullName) })

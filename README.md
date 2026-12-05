@@ -4,9 +4,9 @@ A quick reference for official color palettes. Each swatch includes a copyable h
 
 **Primary** and **secondary** are comparison accents, not universal upstream UI roles. Text and background represent each variant's default context. See each JSON file for the exact source and mapping rationale.
 
-Select a variant for its full palette in JSON, YAML, XML, and CSS.
+Select a family for its full visual palette, or a variant for JSON, YAML, XML, and CSS files.
 
-## [Catppuccin](https://github.com/catppuccin/palette)
+## [Catppuccin](palettes/catppuccin/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Select a variant for its full palette in JSON, YAML, XML, and CSS.
 | [Macchiato](palettes/catppuccin/macchiato/) | ![#8AADF4](assets/swatches/8aadf4.svg) `#8AADF4` (blue) | ![#C6A0F6](assets/swatches/c6a0f6.svg) `#C6A0F6` (mauve) | ![#CAD3F5](assets/swatches/cad3f5.svg) `#CAD3F5` (text) | ![#24273A](assets/swatches/24273a.svg) `#24273A` (base) |
 | [Mocha](palettes/catppuccin/mocha/) | ![#89B4FA](assets/swatches/89b4fa.svg) `#89B4FA` (blue) | ![#CBA6F7](assets/swatches/cba6f7.svg) `#CBA6F7` (mauve) | ![#CDD6F4](assets/swatches/cdd6f4.svg) `#CDD6F4` (text) | ![#1E1E2E](assets/swatches/1e1e2e.svg) `#1E1E2E` (base) |
 
-## [Everforest](https://github.com/sainnhe/everforest)
+## [Everforest](palettes/everforest/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Select a variant for its full palette in JSON, YAML, XML, and CSS.
 | [Light Medium](palettes/everforest/light-medium/) | ![#8DA101](assets/swatches/8da101.svg) `#8DA101` (green) | ![#3A94C5](assets/swatches/3a94c5.svg) `#3A94C5` (blue) | ![#5C6A72](assets/swatches/5c6a72.svg) `#5C6A72` (fg) | ![#FDF6E3](assets/swatches/fdf6e3.svg) `#FDF6E3` (bg0) |
 | [Light Soft](palettes/everforest/light-soft/) | ![#8DA101](assets/swatches/8da101.svg) `#8DA101` (green) | ![#3A94C5](assets/swatches/3a94c5.svg) `#3A94C5` (blue) | ![#5C6A72](assets/swatches/5c6a72.svg) `#5C6A72` (fg) | ![#F3EAD3](assets/swatches/f3ead3.svg) `#F3EAD3` (bg0) |
 
-## [Gruvbox](https://github.com/morhetz/gruvbox)
+## [Gruvbox](palettes/gruvbox/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Select a variant for its full palette in JSON, YAML, XML, and CSS.
 | [Light Medium](palettes/gruvbox/light-medium/) | ![#076678](assets/swatches/076678.svg) `#076678` (faded_blue) | ![#427B58](assets/swatches/427b58.svg) `#427B58` (faded_aqua) | ![#3C3836](assets/swatches/3c3836.svg) `#3C3836` (dark1) | ![#FBF1C7](assets/swatches/fbf1c7.svg) `#FBF1C7` (light0) |
 | [Light Soft](palettes/gruvbox/light-soft/) | ![#076678](assets/swatches/076678.svg) `#076678` (faded_blue) | ![#427B58](assets/swatches/427b58.svg) `#427B58` (faded_aqua) | ![#3C3836](assets/swatches/3c3836.svg) `#3C3836` (dark1) | ![#F2E5BC](assets/swatches/f2e5bc.svg) `#F2E5BC` (light0_soft) |
 
-## [Kanagawa](https://github.com/rebelot/kanagawa.nvim)
+## [Kanagawa](palettes/kanagawa/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
@@ -45,13 +45,13 @@ Select a variant for its full palette in JSON, YAML, XML, and CSS.
 | [Dragon](palettes/kanagawa/dragon/) | ![#8BA4B0](assets/swatches/8ba4b0.svg) `#8BA4B0` (dragonBlue2) | ![#8992A7](assets/swatches/8992a7.svg) `#8992A7` (dragonViolet) | ![#C5C9C5](assets/swatches/c5c9c5.svg) `#C5C9C5` (dragonWhite) | ![#181616](assets/swatches/181616.svg) `#181616` (dragonBlack3) |
 | [Lotus](palettes/kanagawa/lotus/) | ![#4D699B](assets/swatches/4d699b.svg) `#4D699B` (lotusBlue4) | ![#624C83](assets/swatches/624c83.svg) `#624C83` (lotusViolet4) | ![#545464](assets/swatches/545464.svg) `#545464` (lotusInk1) | ![#F2ECBC](assets/swatches/f2ecbc.svg) `#F2ECBC` (lotusWhite3) |
 
-## [Nord](https://www.nordtheme.com/docs/colors-and-palettes/)
+## [Nord](palettes/nord/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
 | [Default (dark context)](palettes/nord/default/) | ![#88C0D0](assets/swatches/88c0d0.svg) `#88C0D0` (nord8) | ![#81A1C1](assets/swatches/81a1c1.svg) `#81A1C1` (nord9) | ![#ECEFF4](assets/swatches/eceff4.svg) `#ECEFF4` (nord6) | ![#2E3440](assets/swatches/2e3440.svg) `#2E3440` (nord0) |
 
-## [Tokyo Night](https://github.com/folke/tokyonight.nvim)
+## [Tokyo Night](palettes/tokyonight/README.md)
 
 | Variant | Primary | Secondary | Text | Background |
 | --- | --- | --- | --- | --- |
