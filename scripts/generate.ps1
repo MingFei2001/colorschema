@@ -165,7 +165,7 @@ function Add-Color-Table($lines, $palette) {
         if (!$groups.Contains($group)) { $groups[$group] = [Collections.Generic.List[string]]::new() }
         $id = $hex.Substring(1).ToLowerInvariant()
         $swatches[$id] = $hex
-        $groups[$group].Add("![${hex}](../../assets/swatches/$id.svg) ``$name`` ``$hex``")
+        $groups[$group].Add("![${hex}](../../assets/swatches/$id.svg)&nbsp;``$name``&nbsp;``$hex``")
     }
     $lines.Add('| Group | Colors |')
     $lines.Add('| --- | --- |')

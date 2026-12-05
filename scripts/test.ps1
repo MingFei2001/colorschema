@@ -89,7 +89,7 @@ foreach ($file in $palettes) {
         $hex = $p.colors[$name]
         if ($null -eq $hex) { continue }
         $id = $hex.Substring(1).ToLowerInvariant()
-        $entry = "![${hex}](../../assets/swatches/$id.svg) ``$name`` ``$hex``"
+        $entry = "![${hex}](../../assets/swatches/$id.svg)&nbsp;``$name``&nbsp;``$hex``"
         Assert (([regex]::Matches($section, [regex]::Escape($entry))).Count -eq 1) "Missing or duplicate family swatch $name in $directory"
         $swatch = Join-Path $root "assets\swatches\$id.svg"
         Assert (Test-Path -LiteralPath $swatch) "Missing family swatch $swatch"
