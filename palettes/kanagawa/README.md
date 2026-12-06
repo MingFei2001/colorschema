@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://github.com/rebelot/kanagawa.nvim)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Kanagawa is a Neovim color scheme maintained by [rebelot](https://github.com/rebelot), inspired by the colors of Katsushika Hokusai's Great Wave.
 
 These variants share the same named palette; their selected text, background, and accents differ.
 

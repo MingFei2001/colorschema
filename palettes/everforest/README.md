@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://github.com/sainnhe/everforest)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Everforest is a warm, green-based color scheme maintained by [Sainnhe Park](https://github.com/sainnhe) and fellow maintainers. Its inspirations include Spring Night, Sacred Forest, Gruvbox, and Solarized.
 
 ## Dark Hard
 

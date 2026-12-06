@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://www.nordtheme.com/docs/colors-and-palettes/)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Nord is the Nord project's arctic-inspired palette, drawing on the colors of ice and the aurora borealis.
 
 ## Default (dark context)
 

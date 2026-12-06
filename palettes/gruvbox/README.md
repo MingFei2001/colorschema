@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://github.com/morhetz/gruvbox)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Gruvbox is a retro-inspired Vim color scheme by [morhetz](https://github.com/morhetz), influenced by Badwolf, Jellybeans, and Solarized.
 
 These variants share the same named palette; their selected text, background, and accents differ.
 

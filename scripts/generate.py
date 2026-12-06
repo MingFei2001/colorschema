@@ -20,6 +20,15 @@ FAMILIES = {
     "tokyonight": ("Tokyo Night", "https://github.com/folke/tokyonight.nvim", ("moon", "storm", "night", "day")),
 }
 
+FAMILY_INTRODUCTIONS = {
+    "catppuccin": "Catppuccin is a community-driven pastel theme with four flavors, from light Latte to dark Mocha.",
+    "everforest": "Everforest is a warm, green-based color scheme maintained by [Sainnhe Park](https://github.com/sainnhe) and fellow maintainers. Its inspirations include Spring Night, Sacred Forest, Gruvbox, and Solarized.",
+    "gruvbox": "Gruvbox is a retro-inspired Vim color scheme by [morhetz](https://github.com/morhetz), influenced by Badwolf, Jellybeans, and Solarized.",
+    "kanagawa": "Kanagawa is a Neovim color scheme maintained by [rebelot](https://github.com/rebelot), inspired by the colors of Katsushika Hokusai's Great Wave.",
+    "nord": "Nord is the Nord project's arctic-inspired palette, drawing on the colors of ice and the aurora borealis.",
+    "tokyonight": "Tokyo Night is a dark and light Neovim theme maintained by [folke](https://github.com/folke), ported from [enkia's TokyoNight theme for Visual Studio Code](https://github.com/enkia/tokyo-night-vscode-theme).",
+}
+
 
 def yaml_lines(mapping, indent=0):
     lines = []
@@ -253,16 +262,15 @@ def generate(root=ROOT, check=False):
         raise ValueError(f"Unexpected canonical palette count: {len(actual)}")
     readme = [
         "# ColorSchema", "",
-        "A quick reference for official color palettes. Each swatch includes a copyable hex code and its upstream color name.", "",
-        "**Primary** and **secondary** are comparison accents, not universal upstream UI roles. Text and background represent each variant's default context. See each JSON file for the exact source and mapping rationale.", "",
-        "Select a family for its full visual palette, or a variant for JSON, YAML, XML, and CSS files.", "",
+        "ColorSchema is a quick reference for exploring and comparing color palettes. Browse the key colors below, or explore each family's full palette and downloadable formats.", "",
+        "Primary and secondary are selected accents for comparison, not necessarily official UI roles. Text and background reflect each variant's default context.", "",
     ]
     for family, (title, upstream, variants) in FAMILIES.items():
         readme.extend([f"## [{title}](palettes/{family}/README.md)", "",
                        "| Variant | Primary | Secondary | Text | Background |",
                        "| --- | --- | --- | --- | --- |"])
         page = [f"# {title}", "", f"[Quick reference](../../README.md) &middot; [Upstream source]({upstream})", "",
-                "Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.", ""]
+                FAMILY_INTRODUCTIONS[family], ""]
         shared = family in ("gruvbox", "kanagawa")
         if shared:
             page.extend(["These variants share the same named palette; their selected text, background, and accents differ.", "",

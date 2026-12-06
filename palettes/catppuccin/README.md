@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://github.com/catppuccin/palette)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Catppuccin is a community-driven pastel theme with four flavors, from light Latte to dark Mocha.
 
 ## Latte
 

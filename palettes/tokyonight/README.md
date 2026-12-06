@@ -2,7 +2,7 @@
 
 [Quick reference](../../README.md) &middot; [Upstream source](https://github.com/folke/tokyonight.nvim)
 
-Each group is one row. Swatches show the named colors and copyable hex values from the canonical palettes.
+Tokyo Night is a dark and light Neovim theme maintained by [folke](https://github.com/folke), ported from [enkia's TokyoNight theme for Visual Studio Code](https://github.com/enkia/tokyo-night-vscode-theme).
 
 ## Moon
 

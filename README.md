@@ -1,10 +1,8 @@
 # ColorSchema
 
-A quick reference for official color palettes. Each swatch includes a copyable hex code and its upstream color name.
+ColorSchema is a quick reference for exploring and comparing color palettes. Browse the key colors below, or explore each family's full palette and downloadable formats.
 
-**Primary** and **secondary** are comparison accents, not universal upstream UI roles. Text and background represent each variant's default context. See each JSON file for the exact source and mapping rationale.
-
-Select a family for its full visual palette, or a variant for JSON, YAML, XML, and CSS files.
+Primary and secondary are selected accents for comparison, not necessarily official UI roles. Text and background reflect each variant's default context.
 
 ## [Catppuccin](palettes/catppuccin/README.md)
 
