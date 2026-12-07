@@ -64,8 +64,8 @@ bash scripts/test.sh
 ```
 
 `generate` updates generated formats, READMEs and swatches; its check mode
-reports differences without writing files. `test` first checks generated
-output, then validates the palettes, exports, links, swatches and regression
+reports differences without writing files. `test` checks generated
+output and validates the palettes, exports, links, swatches and regression
 cases. Both commands return a nonzero exit status on errors. The Bash entry
 points can also be called from another working directory.
 

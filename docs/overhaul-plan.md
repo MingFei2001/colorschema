@@ -1,5 +1,9 @@
 # ColorSchema rebuild and quick reference
 
+This is the historical overhaul plan. Its proposed steps and original-state
+assessment describe the repository before the overhaul, not its current state.
+See [the palette guide](palettes.md) for the current layout and workflow.
+
 ## Goal and decisions
 
 Rebuild the repository as a consistent, source-backed reference for all officially documented variants of Catppuccin, Everforest, Gruvbox, Kanagawa, Nord, and Tokyo Night. The root README should answer the common question "what are the primary, secondary, text, and background colors?" without requiring readers to open a palette file.
@@ -10,7 +14,7 @@ The existing files are not the authority: replace their contents with informatio
 
 The user wants to work and experiment from another machine. First copy this plan into `docs/overhaul-plan.md`, commit that plan on this session's existing worktree branch, and publish that commit to a new remote branch named `colorschema-overhaul` on `origin`. The remote branch was not present when checked; recheck immediately before publishing and do not overwrite an existing branch. Keep this session on its app-managed branch; the published branch is a separate Git ref initially pointing to the same commit, not a local branch switch. Tell the user the remote branch name and that subsequent updates must be pushed explicitly, coordinating concurrent work without force-pushing over their changes. Do not begin the palette overhaul as part of this initial branch-sharing step.
 
-## Current state
+## Original state
 
 - The root README lists Catppuccin, which is absent, and omits the existing Nord folder.
 - Gruvbox's four format files are empty and its README has an empty author link.
@@ -95,13 +99,17 @@ Actual Markdown will embed local swatch assets rather than the word â€œswatch.â€
 - Confirm each README row, role name, hex code, local link, and SVG swatch matches the canonical source; exercise light and dark variants and verify GitHub Markdown rendering of the local images. No external image service should be required.
 - Run generation twice and require no diff on the second run. Document the required runtime, installation, regeneration, and validation commands. Avoid introducing a framework beyond what the generator and format parsing require.
 
-## Follow-up: Linux verification
+## Linux verification
 
-The Python implementation and Bash entry points have been pre-tested on
-Windows, not on Linux. On a Linux machine with Bash and Python 3.8 or newer:
+Verified on 2026-12-07 with Debian GNU/Linux 13 (trixie) and Python 3.13.5:
 
-1. Run `bash scripts/generate.sh --check` and `bash scripts/test.sh`.
-2. Run `bash scripts/generate.sh` twice and confirm there are no generated
-   changes, including line endings, compared with the checked-in output.
-3. Check invocation from another working directory, error propagation, and the
-   missing-Python message; record the Linux distribution and Python version.
+- `bash scripts/generate.sh --check` and `bash scripts/test.sh` passed both from
+  the repository root and when invoked by absolute path from another directory.
+- Two consecutive runs of `bash scripts/generate.sh` left the checked-in output
+  unchanged, including line endings.
+- Both Bash entry points reported missing Python and invalid arguments with
+  nonzero exit codes. In an isolated copy without palette data, both propagated
+  their Python scripts' failure exit codes.
+- In a temporary copy, check mode detected missing outputs; regeneration
+  reproduced sample YAML, XML, CSS, README, and SVG files byte-for-byte.
+  The generation check and all seven tests then passed in that copy.

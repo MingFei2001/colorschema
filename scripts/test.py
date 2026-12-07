@@ -46,6 +46,8 @@ def read_yaml_subset(path):
             child = {}
             target[key] = child
             stack.append(child)
+        elif rest == " {}":
+            target[key] = {}
         elif rest == " null":
             target[key] = None
         elif rest.startswith(" "):
@@ -154,6 +156,15 @@ class PaletteTests(unittest.TestCase):
         self.assertEqual(read_xml_entries(xml), {'a"&\n': 'one & <two>\r\n', "empty": "", "null": None})
         with self.assertRaisesRegex(ValueError, "Invalid XML character"):
             generate.xml_lines({"invalid": "\x00"})
+
+    def test_yaml_preserves_empty_objects(self):
+        data = {"empty": {}, "nested": {"empty": {}, "null": None}}
+        lines = generate.yaml_lines(data)
+        self.assertEqual(lines, ['"empty": {}', '"nested":', '  "empty": {}', '  "null": null'])
+        with tempfile.TemporaryDirectory(prefix="colorschema-yaml-test-") as temp:
+            path = Path(temp) / "palette.yaml"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            self.assertEqual(read_yaml_subset(path), data)
 
     def test_upstream_examples(self):
         examples = (

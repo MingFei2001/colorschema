@@ -35,8 +35,11 @@ def yaml_lines(mapping, indent=0):
     for key, value in mapping.items():
         prefix = " " * indent + json.dumps(key, ensure_ascii=False) + ":"
         if isinstance(value, dict):
-            lines.append(prefix)
-            lines.extend(yaml_lines(value, indent + 2))
+            if value:
+                lines.append(prefix)
+                lines.extend(yaml_lines(value, indent + 2))
+            else:
+                lines.append(prefix + " {}")
         elif value is None:
             lines.append(prefix + " null")
         elif isinstance(value, str):
